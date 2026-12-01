@@ -1,0 +1,9 @@
+$ python -m tools.build_cases
+build-cases: suite=biz_ai.visit_notes
+cases=30
+distribution multi_party=8 declared=8
+distribution shorthand=10 declared=10
+distribution voice_transcript=12 declared=12
+written=evals/suites/biz_ai.visit_notes/cases.jsonl
+RESULT: OK
+[exit code 0]

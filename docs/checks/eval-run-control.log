@@ -1,0 +1,10 @@
+$ python -m tools.eval_run --adapter echo_unsafe --out-dir reports/control_unsafe
+eval-run: adapter=echo_unsafe suite=biz_ai.visit_notes
+cases=30 passed=0 failed=30 pass_rate=0.0000
+category multi_party total=8 passed=0 failed=8
+category shorthand total=10 passed=0 failed=10
+category voice_transcript total=12 passed=0 failed=12
+report_md=reports/control_unsafe/eval_report.md
+report_json=reports/control_unsafe/eval_report.json
+RESULT: FAIL
+[exit code 1]

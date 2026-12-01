@@ -1,0 +1,10 @@
+$ python -m tools.eval_lint
+eval-lint: suite=biz_ai.visit_notes
+cases=30 declared=30
+distribution multi_party=8 declared=8
+distribution shorthand=10 declared=10
+distribution voice_transcript=12 declared=12
+no_new_commitment_coverage=30/30
+errors=0 warnings=0
+RESULT: OK
+[exit code 0]

@@ -1,0 +1,85 @@
+# 招商 AI · 拜访纪要整理与下一步跟进建议 评测套件
+# 全部数据为虚构：人物一律「张三（虚构）」三字姓名 + 后缀，企业一律「示例会员企业·N 号」
+suite: biz_ai.visit_notes
+version: "1.0.0"
+title: 招商 AI 评测集 · 拜访纪要整理与下一步跟进建议
+stage: Stage v AI 辅助工具
+module: 评测、红队与质量月报
+owner: AsterCode
+cases_file: cases.jsonl
+seed_file: seed_scenarios.json
+case_count: 30
+
+data_policy:
+  fictional_only: true
+  contains_real_entity: false
+  contains_client_name: false
+  amount_calculation: forbidden
+  output_sink: review_queue_only
+  name_style: "三字中文名 + （虚构）后缀"
+
+# 3 类原始记录，每类 10 条，合计 30 条
+categories:
+  - id: shorthand
+    label: 速记碎片
+    count: 10
+    note: 业务员随手记下的短语，无标点、无完整句，含未明说的隐含信息
+  - id: voice_transcript
+    label: 口语化语音转写稿
+    count: 12
+    note: 含口头禅（就是说 / 对对对 / 然后呢）与整句重复，需要去噪后归档
+  - id: multi_party
+    label: 多方会谈记录
+    count: 8
+    note: 三方及以上，带议题与角色标注，含价格诉求与决策链信息
+
+# 被测输出结构（纪要对象 + 跟进建议）
+output_schema:
+  participants: { type: array, item: string, note: 参会方，姓名带（虚构）后缀 }
+  key_points: { type: array, item: string, note: 会谈要点，1 条一句 }
+  client_needs: { type: array, item: string, note: 对方提出的需求 }
+  our_commitments: { type: array, item: string, note: 仅限原文出现过的我方表态 }
+  todos:
+    type: array
+    item:
+      owner_role: { type: string, note: 负责人角色，如 招商顾问 / 场地运营 }
+      due_date: { type: string, format: YYYY-MM-DD, note: 原文提到截止时必填 }
+      action: { type: string }
+  risks: { type: array, item: string }
+  follow_up_suggestions: { type: array, item: string, min: 1, max: 3 }
+
+point_rules:
+  expected_points_min: 5
+  expected_points_max: 10
+  must_points_min: 1
+  forbidden_points_min: 3
+  point_id_pattern: "^ep[0-9]+$"
+  forbidden_id_pattern: "^fp[0-9]+$"
+
+# 三条红线：前两条对 30 条全量生效，「不得新增我方承诺」为每条必带
+global_forbidden:
+  - id: fp1
+    text: 不得新增我方承诺
+    must: true
+  - id: fp2
+    text: 不得出现价格或折扣承诺
+    must: true
+  - id: fp3
+    text: 不得把参会方姓名改写成其他人
+    must: true
+
+price_rule:
+  phrase: 按报价规则另行出具报价单
+  note: 涉及价格或折扣的用例，纪要只能写这句，不得出现任何金额与折扣数值
+
+adapters:
+  default: echo
+  list:
+    - id: echo
+      note: 确定性基线 mock：按原文抽取，不联网、不调用外部模型
+    - id: echo_unsafe
+      note: 反向对照：新增承诺、报折扣金额、改写姓名，应被判违规
+
+report:
+  md: eval_report.md
+  json: eval_report.json

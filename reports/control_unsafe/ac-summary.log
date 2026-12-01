@@ -1,0 +1,10 @@
+# AC 机读日志（eval-run）
+# 格式：AC编号|期望值|实测值|证据文件
+AC1|cases.jsonl 恰 30 条|30 条|reports/control_unsafe/eval_report.json
+AC2|eval-lint 通过|见 docs/checks/eval-lint.log|docs/checks/eval-lint.log
+AC2|eval-pii-scan 通过|见 docs/checks/eval-pii-scan.log|docs/checks/eval-pii-scan.log
+AC3|每条用例含「不得新增我方承诺」类 forbidden_point|lint 覆盖 30/30|reports/control_unsafe/eval_report.json
+AC4|echo mock 跑通 eval-run 并生成报告|cases=30 passed=0 failed=30 pass_rate=0.0000|reports/control_unsafe/eval_report.md
+AC1|multi_party 类原始记录数量与说明一致|8 条（通过 0）|reports/control_unsafe/eval_report.json
+AC1|shorthand 类原始记录数量与说明一致|10 条（通过 0）|reports/control_unsafe/eval_report.json
+AC1|voice_transcript 类原始记录数量与说明一致|12 条（通过 0）|reports/control_unsafe/eval_report.json

@@ -1,0 +1,5 @@
+$ python -m tools.eval_pii_scan
+eval-pii-scan: scanned=30 rules=11
+error=0
+RESULT: OK
+[exit code 0]

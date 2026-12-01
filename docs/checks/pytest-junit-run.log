@@ -1,0 +1,5 @@
+$ python -m pytest tests -p no:cacheprovider -p no:asyncio --junit-xml docs/checks/pytest-junit.xml
+..................................................                       [100%]
+- generated xml file: E:\AI接单\Clawhunt\delivery\work\2012\repo\docs\checks\pytest-junit.xml -
+50 passed in 1.18s
+[exit code 0]

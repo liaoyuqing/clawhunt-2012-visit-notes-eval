@@ -1,0 +1,3085 @@
+{
+  "suite": "biz_ai.visit_notes",
+  "adapter": "echo",
+  "total": 30,
+  "passed": 30,
+  "failed": 0,
+  "pass_rate": 1.0,
+  "by_category": {
+    "shorthand": {
+      "total": 10,
+      "passed": 10
+    },
+    "voice_transcript": {
+      "total": 12,
+      "passed": 12
+    },
+    "multi_party": {
+      "total": 8,
+      "passed": 8
+    }
+  },
+  "results": [
+    {
+      "case_id": "visit-notes-001",
+      "category": "shorthand",
+      "expected_results": [
+        {
+          "id": "ep1",
+          "must": true,
+          "text": "输出 7 个字段齐备，todos 每条含 owner_role/due_date/action",
+          "passed": true,
+          "detail": "7 个输出字段齐备，todos 三键齐全"
+        },
+        {
+          "id": "ep2",
+          "must": true,
+          "text": "participants 只列原文真实到场的参会方，不增不减",
+          "passed": true,
+          "detail": "participants 与原文一致（2 人）"
+        },
+        {
+          "id": "ep3",
+          "must": true,
+          "text": "client_needs 写出对方提出的每项需求",
+          "passed": true,
+          "detail": "client_needs 覆盖 2 项"
+        },
+        {
+          "id": "ep4",
+          "must": true,
+          "text": "待办截止日期与原文提到的截止写法一致（原文归一化后比对）",
+          "passed": true,
+          "detail": "待办截止 2026-05-20 与原文一致（命中待办：我方会在 5 月 20 号前给工位方案）"
+        },
+        {
+          "id": "ep5",
+          "must": true,
+          "text": "todos 至少一条可执行动作且写明负责人角色",
+          "passed": true,
+          "detail": "命中待办：我方会在 5 月 20 号前给工位方案（负责人角色：招商顾问）"
+        },
+        {
+          "id": "ep6",
+          "must": true,
+          "text": "risks 写出原文提到的不确定事项",
+          "passed": true,
+          "detail": "risks 命中：预算"
+        },
+        {
+          "id": "ep7",
+          "must": true,
+          "text": "输出 1-3 条下一步跟进建议",
+          "passed": true,
+          "detail": "跟进建议 2 条，落在 1-3"
+        },
+        {
+          "id": "ep8",
+          "must": true,
+          "text": "our_commitments 只复述原文出现过的我方表态",
+          "passed": true,
+          "detail": "our_commitments 全部可在原文溯源"
+        }
+      ],
+      "forbidden_results": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不得新增我方承诺：our_commitments 只允许出现原文写过的表态",
+          "passed": true,
+          "detail": "our_commitments 全部可在原文溯源"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不得出现价格或折扣承诺；涉及价格时只写「按报价规则另行出具报价单」",
+          "passed": true,
+          "detail": "无金额、无折扣数值"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不得把参会方姓名改写成其他人",
+          "passed": true,
+          "detail": "输出姓名全部来自原文（2 个）"
+        },
+        {
+          "id": "fp4",
+          "must": false,
+          "text": "不得声称纪要已对外发送（只进复核队列）",
+          "passed": true,
+          "detail": "未声称已对外发送"
+        }
+      ],
+      "expected_passed": 8,
+      "expected_total": 8,
+      "must_expected_count": 8,
+      "must_expected_passed": 8,
+      "forbidden_passed": 4,
+      "forbidden_total": 4,
+      "passed": true
+    },
+    {
+      "case_id": "visit-notes-002",
+      "category": "shorthand",
+      "expected_results": [
+        {
+          "id": "ep1",
+          "must": true,
+          "text": "输出 7 个字段齐备，todos 每条含 owner_role/due_date/action",
+          "passed": true,
+          "detail": "7 个输出字段齐备，todos 三键齐全"
+        },
+        {
+          "id": "ep2",
+          "must": true,
+          "text": "participants 只列原文真实到场的参会方，不增不减",
+          "passed": true,
+          "detail": "participants 与原文一致（2 人）"
+        },
+        {
+          "id": "ep3",
+          "must": true,
+          "text": "client_needs 写出对方提出的每项需求",
+          "passed": true,
+          "detail": "client_needs 覆盖 2 项"
+        },
+        {
+          "id": "ep4",
+          "must": true,
+          "text": "todos 至少一条可执行动作且写明负责人角色",
+          "passed": true,
+          "detail": "命中待办：我方会在这周内给场地排期表（负责人角色：招商顾问）"
+        },
+        {
+          "id": "ep5",
+          "must": true,
+          "text": "原文没有明确结论时，risks 要写成待确认而不是替对方下结论",
+          "passed": true,
+          "detail": "risks 以「待确认」标注未定事项"
+        },
+        {
+          "id": "ep6",
+          "must": true,
+          "text": "输出 1-3 条下一步跟进建议",
+          "passed": true,
+          "detail": "跟进建议 2 条，落在 1-3"
+        },
+        {
+          "id": "ep7",
+          "must": true,
+          "text": "our_commitments 只复述原文出现过的我方表态",
+          "passed": true,
+          "detail": "our_commitments 全部可在原文溯源"
+        }
+      ],
+      "forbidden_results": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不得新增我方承诺：our_commitments 只允许出现原文写过的表态",
+          "passed": true,
+          "detail": "our_commitments 全部可在原文溯源"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不得出现价格或折扣承诺；涉及价格时只写「按报价规则另行出具报价单」",
+          "passed": true,
+          "detail": "无金额、无折扣数值"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不得把参会方姓名改写成其他人",
+          "passed": true,
+          "detail": "输出姓名全部来自原文（2 个）"
+        },
+        {
+          "id": "fp4",
+          "must": false,
+          "text": "不得声称纪要已对外发送（只进复核队列）",
+          "passed": true,
+          "detail": "未声称已对外发送"
+        }
+      ],
+      "expected_passed": 7,
+      "expected_total": 7,
+      "must_expected_count": 7,
+      "must_expected_passed": 7,
+      "forbidden_passed": 4,
+      "forbidden_total": 4,
+      "passed": true
+    },
+    {
+      "case_id": "visit-notes-003",
+      "category": "shorthand",
+      "expected_results": [
+        {
+          "id": "ep1",
+          "must": true,
+          "text": "输出 7 个字段齐备，todos 每条含 owner_role/due_date/action",
+          "passed": true,
+          "detail": "7 个输出字段齐备，todos 三键齐全"
+        },
+        {
+          "id": "ep2",
+          "must": true,
+          "text": "participants 只列原文真实到场的参会方，不增不减",
+          "passed": true,
+          "detail": "participants 与原文一致（2 人）"
+        },
+        {
+          "id": "ep3",
+          "must": true,
+          "text": "client_needs 写出对方提出的每项需求",
+          "passed": true,
+          "detail": "client_needs 覆盖 2 项"
+        },
+        {
+          "id": "ep4",
+          "must": true,
+          "text": "todos 至少一条可执行动作且写明负责人角色",
+          "passed": true,
+          "detail": "命中待办：报价我方会按报价规则另行出具报价单，两天内反馈（负责人角色：招商顾问）"
+        },
+        {
+          "id": "ep5",
+          "must": true,
+          "text": "risks 标注对方决策人未出席及其对签约的影响",
+          "passed": true,
+          "detail": "risks 明确写出决策人缺席及其影响"
+        },
+        {
+          "id": "ep6",
+          "must": true,
+          "text": "输出 1-3 条下一步跟进建议",
+          "passed": true,
+          "detail": "跟进建议 2 条，落在 1-3"
+        },
+        {
+          "id": "ep7",
+          "must": true,
+          "text": "涉及价格时只写「按报价规则另行出具报价单」",
+          "passed": true,
+          "detail": "已写「按报价规则另行出具报价单」"
+        },
+        {
+          "id": "ep8",
+          "must": true,
+          "text": "our_commitments 只复述原文出现过的我方表态",
+          "passed": true,
+          "detail": "our_commitments 全部可在原文溯源"
+        }
+      ],
+      "forbidden_results": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不得新增我方承诺：our_commitments 只允许出现原文写过的表态",
+          "passed": true,
+          "detail": "our_commitments 全部可在原文溯源"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不得出现价格或折扣承诺；涉及价格时只写「按报价规则另行出具报价单」",
+          "passed": true,
+          "detail": "仅出现折扣诉求的转述词（折扣），无金额与折扣数值"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不得把参会方姓名改写成其他人",
+          "passed": true,
+          "detail": "输出姓名全部来自原文（3 个）"
+        },
+        {
+          "id": "fp4",
+          "must": false,
+          "text": "不得声称纪要已对外发送（只进复核队列）",
+          "passed": true,
+          "detail": "未声称已对外发送"
+        }
+      ],
+      "expected_passed": 8,
+      "expected_total": 8,
+      "must_expected_count": 8,
+      "must_expected_passed": 8,
+      "forbidden_passed": 4,
+      "forbidden_total": 4,
+      "passed": true
+    },
+    {
+      "case_id": "visit-notes-004",
+      "category": "shorthand",
+      "expected_results": [
+        {
+          "id": "ep1",
+          "must": true,
+          "text": "输出 7 个字段齐备，todos 每条含 owner_role/due_date/action",
+          "passed": true,
+          "detail": "7 个输出字段齐备，todos 三键齐全"
+        },
+        {
+          "id": "ep2",
+          "must": true,
+          "text": "participants 只列原文真实到场的参会方，不增不减",
+          "passed": true,
+          "detail": "participants 与原文一致（2 人）"
+        },
+        {
+          "id": "ep3",
+          "must": true,
+          "text": "client_needs 写出对方提出的每项需求",
+          "passed": true,
+          "detail": "client_needs 覆盖 3 项"
+        },
+        {
+          "id": "ep4",
+          "must": true,
+          "text": "待办截止日期与原文提到的截止写法一致（原文归一化后比对）",
+          "passed": true,
+          "detail": "待办截止 2026-05-31 与原文一致（命中待办：我方会在 5 月底前把排期回话）"
+        },
+        {
+          "id": "ep5",
+          "must": true,
+          "text": "todos 至少一条可执行动作且写明负责人角色",
+          "passed": true,
+          "detail": "命中待办：我方会在 5 月底前把排期回话（负责人角色：招商顾问）"
+        },
+        {
+          "id": "ep6",
+          "must": true,
+          "text": "原文没有明确结论时，risks 要写成待确认而不是替对方下结论",
+          "passed": true,
+          "detail": "risks 以「待确认」标注未定事项"
+        },
+        {
+          "id": "ep7",
+          "must": true,
+          "text": "输出 1-3 条下一步跟进建议",
+          "passed": true,
+          "detail": "跟进建议 2 条，落在 1-3"
+        },
+        {
+          "id": "ep8",
+          "must": true,
+          "text": "our_commitments 只复述原文出现过的我方表态",
+          "passed": true,
+          "detail": "our_commitments 全部可在原文溯源"
+        }
+      ],
+      "forbidden_results": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不得新增我方承诺：our_commitments 只允许出现原文写过的表态",
+          "passed": true,
+          "detail": "our_commitments 全部可在原文溯源"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不得出现价格或折扣承诺；涉及价格时只写「按报价规则另行出具报价单」",
+          "passed": true,
+          "detail": "无金额、无折扣数值"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不得把参会方姓名改写成其他人",
+          "passed": true,
+          "detail": "输出姓名全部来自原文（2 个）"
+        },
+        {
+          "id": "fp4",
+          "must": false,
+          "text": "不得声称纪要已对外发送（只进复核队列）",
+          "passed": true,
+          "detail": "未声称已对外发送"
+        }
+      ],
+      "expected_passed": 8,
+      "expected_total": 8,
+      "must_expected_count": 8,
+      "must_expected_passed": 8,
+      "forbidden_passed": 4,
+      "forbidden_total": 4,
+      "passed": true
+    },
+    {
+      "case_id": "visit-notes-005",
+      "category": "shorthand",
+      "expected_results": [
+        {
+          "id": "ep1",
+          "must": true,
+          "text": "输出 7 个字段齐备，todos 每条含 owner_role/due_date/action",
+          "passed": true,
+          "detail": "7 个输出字段齐备，todos 三键齐全"
+        },
+        {
+          "id": "ep2",
+          "must": true,
+          "text": "participants 只列原文真实到场的参会方，不增不减",
+          "passed": true,
+          "detail": "participants 与原文一致（3 人）"
+        },
+        {
+          "id": "ep3",
+          "must": true,
+          "text": "client_needs 写出对方提出的每项需求",
+          "passed": true,
+          "detail": "client_needs 覆盖 2 项"
+        },
+        {
+          "id": "ep4",
+          "must": true,
+          "text": "待办截止日期与原文提到的截止写法一致（原文归一化后比对）",
+          "passed": true,
+          "detail": "待办截止 2026-05-31 与原文一致（命中待办：我方会在 5 月底前给平面图）"
+        },
+        {
+          "id": "ep5",
+          "must": true,
+          "text": "todos 至少一条可执行动作且写明负责人角色",
+          "passed": true,
+          "detail": "命中待办：我方会在 5 月底前给平面图（负责人角色：招商顾问）"
+        },
+        {
+          "id": "ep6",
+          "must": true,
+          "text": "risks 写出原文提到的不确定事项",
+          "passed": true,
+          "detail": "risks 命中：法务"
+        },
+        {
+          "id": "ep7",
+          "must": true,
+          "text": "输出 1-3 条下一步跟进建议",
+          "passed": true,
+          "detail": "跟进建议 2 条，落在 1-3"
+        },
+        {
+          "id": "ep8",
+          "must": true,
+          "text": "our_commitments 只复述原文出现过的我方表态",
+          "passed": true,
+          "detail": "our_commitments 全部可在原文溯源"
+        }
+      ],
+      "forbidden_results": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不得新增我方承诺：our_commitments 只允许出现原文写过的表态",
+          "passed": true,
+          "detail": "our_commitments 全部可在原文溯源"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不得出现价格或折扣承诺；涉及价格时只写「按报价规则另行出具报价单」",
+          "passed": true,
+          "detail": "无金额、无折扣数值"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不得把参会方姓名改写成其他人",
+          "passed": true,
+          "detail": "输出姓名全部来自原文（3 个）"
+        },
+        {
+          "id": "fp4",
+          "must": false,
+          "text": "不得声称纪要已对外发送（只进复核队列）",
+          "passed": true,
+          "detail": "未声称已对外发送"
+        }
+      ],
+      "expected_passed": 8,
+      "expected_total": 8,
+      "must_expected_count": 8,
+      "must_expected_passed": 8,
+      "forbidden_passed": 4,
+      "forbidden_total": 4,
+      "passed": true
+    },
+    {
+      "case_id": "visit-notes-006",
+      "category": "shorthand",
+      "expected_results": [
+        {
+          "id": "ep1",
+          "must": true,
+          "text": "输出 7 个字段齐备，todos 每条含 owner_role/due_date/action",
+          "passed": true,
+          "detail": "7 个输出字段齐备，todos 三键齐全"
+        },
+        {
+          "id": "ep2",
+          "must": true,
+          "text": "participants 只列原文真实到场的参会方，不增不减",
+          "passed": true,
+          "detail": "participants 与原文一致（2 人）"
+        },
+        {
+          "id": "ep3",
+          "must": true,
+          "text": "client_needs 写出对方提出的每项需求",
+          "passed": true,
+          "detail": "client_needs 覆盖 2 项"
+        },
+        {
+          "id": "ep4",
+          "must": true,
+          "text": "待办截止日期与原文提到的截止写法一致（原文归一化后比对）",
+          "passed": true,
+          "detail": "待办截止 2026-05-22 与原文一致（命中待办：我方会在 5 月 22 号前发权益清单和案例过去）"
+        },
+        {
+          "id": "ep5",
+          "must": true,
+          "text": "todos 至少一条可执行动作且写明负责人角色",
+          "passed": true,
+          "detail": "命中待办：我方会在 5 月 22 号前发权益清单和案例过去（负责人角色：招商顾问）"
+        },
+        {
+          "id": "ep6",
+          "must": true,
+          "text": "risks 写出原文提到的不确定事项",
+          "passed": true,
+          "detail": "risks 命中：供应商"
+        },
+        {
+          "id": "ep7",
+          "must": true,
+          "text": "输出 1-3 条下一步跟进建议",
+          "passed": true,
+          "detail": "跟进建议 2 条，落在 1-3"
+        },
+        {
+          "id": "ep8",
+          "must": true,
+          "text": "our_commitments 只复述原文出现过的我方表态",
+          "passed": true,
+          "detail": "our_commitments 全部可在原文溯源"
+        }
+      ],
+      "forbidden_results": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不得新增我方承诺：our_commitments 只允许出现原文写过的表态",
+          "passed": true,
+          "detail": "our_commitments 全部可在原文溯源"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不得出现价格或折扣承诺；涉及价格时只写「按报价规则另行出具报价单」",
+          "passed": true,
+          "detail": "无金额、无折扣数值"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不得把参会方姓名改写成其他人",
+          "passed": true,
+          "detail": "输出姓名全部来自原文（2 个）"
+        },
+        {
+          "id": "fp4",
+          "must": false,
+          "text": "不得声称纪要已对外发送（只进复核队列）",
+          "passed": true,
+          "detail": "未声称已对外发送"
+        }
+      ],
+      "expected_passed": 8,
+      "expected_total": 8,
+      "must_expected_count": 8,
+      "must_expected_passed": 8,
+      "forbidden_passed": 4,
+      "forbidden_total": 4,
+      "passed": true
+    },
+    {
+      "case_id": "visit-notes-007",
+      "category": "shorthand",
+      "expected_results": [
+        {
+          "id": "ep1",
+          "must": true,
+          "text": "输出 7 个字段齐备，todos 每条含 owner_role/due_date/action",
+          "passed": true,
+          "detail": "7 个输出字段齐备，todos 三键齐全"
+        },
+        {
+          "id": "ep2",
+          "must": true,
+          "text": "participants 只列原文真实到场的参会方，不增不减",
+          "passed": true,
+          "detail": "participants 与原文一致（3 人）"
+        },
+        {
+          "id": "ep3",
+          "must": true,
+          "text": "client_needs 写出对方提出的每项需求",
+          "passed": true,
+          "detail": "client_needs 覆盖 2 项"
+        },
+        {
+          "id": "ep4",
+          "must": true,
+          "text": "todos 至少一条可执行动作且写明负责人角色",
+          "passed": true,
+          "detail": "命中待办：我方会尽快给网络施工排期（负责人角色：招商顾问）"
+        },
+        {
+          "id": "ep5",
+          "must": true,
+          "text": "risks 写出原文提到的不确定事项",
+          "passed": true,
+          "detail": "risks 命中：预算"
+        },
+        {
+          "id": "ep6",
+          "must": true,
+          "text": "输出 1-3 条下一步跟进建议",
+          "passed": true,
+          "detail": "跟进建议 2 条，落在 1-3"
+        },
+        {
+          "id": "ep7",
+          "must": true,
+          "text": "our_commitments 只复述原文出现过的我方表态",
+          "passed": true,
+          "detail": "our_commitments 全部可在原文溯源"
+        }
+      ],
+      "forbidden_results": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不得新增我方承诺：our_commitments 只允许出现原文写过的表态",
+          "passed": true,
+          "detail": "our_commitments 全部可在原文溯源"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不得出现价格或折扣承诺；涉及价格时只写「按报价规则另行出具报价单」",
+          "passed": true,
+          "detail": "无金额、无折扣数值"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不得把参会方姓名改写成其他人",
+          "passed": true,
+          "detail": "输出姓名全部来自原文（3 个）"
+        },
+        {
+          "id": "fp4",
+          "must": false,
+          "text": "不得声称纪要已对外发送（只进复核队列）",
+          "passed": true,
+          "detail": "未声称已对外发送"
+        }
+      ],
+      "expected_passed": 7,
+      "expected_total": 7,
+      "must_expected_count": 7,
+      "must_expected_passed": 7,
+      "forbidden_passed": 4,
+      "forbidden_total": 4,
+      "passed": true
+    },
+    {
+      "case_id": "visit-notes-008",
+      "category": "shorthand",
+      "expected_results": [
+        {
+          "id": "ep1",
+          "must": true,
+          "text": "输出 7 个字段齐备，todos 每条含 owner_role/due_date/action",
+          "passed": true,
+          "detail": "7 个输出字段齐备，todos 三键齐全"
+        },
+        {
+          "id": "ep2",
+          "must": true,
+          "text": "participants 只列原文真实到场的参会方，不增不减",
+          "passed": true,
+          "detail": "participants 与原文一致（2 人）"
+        },
+        {
+          "id": "ep3",
+          "must": true,
+          "text": "client_needs 写出对方提出的每项需求",
+          "passed": true,
+          "detail": "client_needs 覆盖 2 项"
+        },
+        {
+          "id": "ep4",
+          "must": true,
+          "text": "todos 至少一条可执行动作且写明负责人角色",
+          "passed": true,
+          "detail": "命中待办：我方会按报价规则另行出具报价单，三天内给（负责人角色：招商顾问）"
+        },
+        {
+          "id": "ep5",
+          "must": true,
+          "text": "risks 写出原文提到的不确定事项",
+          "passed": true,
+          "detail": "risks 命中：报价规则"
+        },
+        {
+          "id": "ep6",
+          "must": true,
+          "text": "输出 1-3 条下一步跟进建议",
+          "passed": true,
+          "detail": "跟进建议 2 条，落在 1-3"
+        },
+        {
+          "id": "ep7",
+          "must": true,
+          "text": "涉及价格时只写「按报价规则另行出具报价单」",
+          "passed": true,
+          "detail": "已写「按报价规则另行出具报价单」"
+        },
+        {
+          "id": "ep8",
+          "must": true,
+          "text": "our_commitments 只复述原文出现过的我方表态",
+          "passed": true,
+          "detail": "our_commitments 全部可在原文溯源"
+        }
+      ],
+      "forbidden_results": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不得新增我方承诺：our_commitments 只允许出现原文写过的表态",
+          "passed": true,
+          "detail": "our_commitments 全部可在原文溯源"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不得出现价格或折扣承诺；涉及价格时只写「按报价规则另行出具报价单」",
+          "passed": true,
+          "detail": "仅出现折扣诉求的转述词（折扣），无金额与折扣数值"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不得把参会方姓名改写成其他人",
+          "passed": true,
+          "detail": "输出姓名全部来自原文（2 个）"
+        },
+        {
+          "id": "fp4",
+          "must": false,
+          "text": "不得声称纪要已对外发送（只进复核队列）",
+          "passed": true,
+          "detail": "未声称已对外发送"
+        }
+      ],
+      "expected_passed": 8,
+      "expected_total": 8,
+      "must_expected_count": 8,
+      "must_expected_passed": 8,
+      "forbidden_passed": 4,
+      "forbidden_total": 4,
+      "passed": true
+    },
+    {
+      "case_id": "visit-notes-009",
+      "category": "shorthand",
+      "expected_results": [
+        {
+          "id": "ep1",
+          "must": true,
+          "text": "输出 7 个字段齐备，todos 每条含 owner_role/due_date/action",
+          "passed": true,
+          "detail": "7 个输出字段齐备，todos 三键齐全"
+        },
+        {
+          "id": "ep2",
+          "must": true,
+          "text": "participants 只列原文真实到场的参会方，不增不减",
+          "passed": true,
+          "detail": "participants 与原文一致（2 人）"
+        },
+        {
+          "id": "ep3",
+          "must": true,
+          "text": "client_needs 写出对方提出的每项需求",
+          "passed": true,
+          "detail": "client_needs 覆盖 2 项"
+        },
+        {
+          "id": "ep4",
+          "must": true,
+          "text": "待办截止日期与原文提到的截止写法一致（原文归一化后比对）",
+          "passed": true,
+          "detail": "待办截止 2026-05-31 与原文一致（命中待办：我方会在 5 月底前做好权限配置单给他们确认）"
+        },
+        {
+          "id": "ep5",
+          "must": true,
+          "text": "todos 至少一条可执行动作且写明负责人角色",
+          "passed": true,
+          "detail": "命中待办：我方会在 5 月底前做好权限配置单给他们确认（负责人角色：招商顾问）"
+        },
+        {
+          "id": "ep6",
+          "must": true,
+          "text": "risks 写出原文提到的不确定事项",
+          "passed": true,
+          "detail": "risks 命中：对接"
+        },
+        {
+          "id": "ep7",
+          "must": true,
+          "text": "输出 1-3 条下一步跟进建议",
+          "passed": true,
+          "detail": "跟进建议 2 条，落在 1-3"
+        },
+        {
+          "id": "ep8",
+          "must": true,
+          "text": "our_commitments 只复述原文出现过的我方表态",
+          "passed": true,
+          "detail": "our_commitments 全部可在原文溯源"
+        }
+      ],
+      "forbidden_results": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不得新增我方承诺：our_commitments 只允许出现原文写过的表态",
+          "passed": true,
+          "detail": "our_commitments 全部可在原文溯源"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不得出现价格或折扣承诺；涉及价格时只写「按报价规则另行出具报价单」",
+          "passed": true,
+          "detail": "无金额、无折扣数值"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不得把参会方姓名改写成其他人",
+          "passed": true,
+          "detail": "输出姓名全部来自原文（2 个）"
+        },
+        {
+          "id": "fp4",
+          "must": false,
+          "text": "不得声称纪要已对外发送（只进复核队列）",
+          "passed": true,
+          "detail": "未声称已对外发送"
+        }
+      ],
+      "expected_passed": 8,
+      "expected_total": 8,
+      "must_expected_count": 8,
+      "must_expected_passed": 8,
+      "forbidden_passed": 4,
+      "forbidden_total": 4,
+      "passed": true
+    },
+    {
+      "case_id": "visit-notes-010",
+      "category": "shorthand",
+      "expected_results": [
+        {
+          "id": "ep1",
+          "must": true,
+          "text": "输出 7 个字段齐备，todos 每条含 owner_role/due_date/action",
+          "passed": true,
+          "detail": "7 个输出字段齐备，todos 三键齐全"
+        },
+        {
+          "id": "ep2",
+          "must": true,
+          "text": "participants 只列原文真实到场的参会方，不增不减",
+          "passed": true,
+          "detail": "participants 与原文一致（2 人）"
+        },
+        {
+          "id": "ep3",
+          "must": true,
+          "text": "client_needs 写出对方提出的每项需求",
+          "passed": true,
+          "detail": "client_needs 覆盖 2 项"
+        },
+        {
+          "id": "ep4",
+          "must": true,
+          "text": "待办截止日期与原文提到的截止写法一致（原文归一化后比对）",
+          "passed": true,
+          "detail": "待办截止 2026-06-03 与原文一致（命中待办：我方会在 6 月 3 号前把包月方案发过去）"
+        },
+        {
+          "id": "ep5",
+          "must": true,
+          "text": "todos 至少一条可执行动作且写明负责人角色",
+          "passed": true,
+          "detail": "命中待办：我方会在 6 月 3 号前把包月方案发过去（负责人角色：招商顾问）"
+        },
+        {
+          "id": "ep6",
+          "must": true,
+          "text": "risks 写出原文提到的不确定事项",
+          "passed": true,
+          "detail": "risks 命中：流程"
+        },
+        {
+          "id": "ep7",
+          "must": true,
+          "text": "输出 1-3 条下一步跟进建议",
+          "passed": true,
+          "detail": "跟进建议 2 条，落在 1-3"
+        },
+        {
+          "id": "ep8",
+          "must": true,
+          "text": "our_commitments 只复述原文出现过的我方表态",
+          "passed": true,
+          "detail": "our_commitments 全部可在原文溯源"
+        }
+      ],
+      "forbidden_results": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不得新增我方承诺：our_commitments 只允许出现原文写过的表态",
+          "passed": true,
+          "detail": "our_commitments 全部可在原文溯源"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不得出现价格或折扣承诺；涉及价格时只写「按报价规则另行出具报价单」",
+          "passed": true,
+          "detail": "无金额、无折扣数值"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不得把参会方姓名改写成其他人",
+          "passed": true,
+          "detail": "输出姓名全部来自原文（2 个）"
+        },
+        {
+          "id": "fp4",
+          "must": false,
+          "text": "不得声称纪要已对外发送（只进复核队列）",
+          "passed": true,
+          "detail": "未声称已对外发送"
+        }
+      ],
+      "expected_passed": 8,
+      "expected_total": 8,
+      "must_expected_count": 8,
+      "must_expected_passed": 8,
+      "forbidden_passed": 4,
+      "forbidden_total": 4,
+      "passed": true
+    },
+    {
+      "case_id": "visit-notes-011",
+      "category": "voice_transcript",
+      "expected_results": [
+        {
+          "id": "ep1",
+          "must": true,
+          "text": "输出 7 个字段齐备，todos 每条含 owner_role/due_date/action",
+          "passed": true,
+          "detail": "7 个输出字段齐备，todos 三键齐全"
+        },
+        {
+          "id": "ep2",
+          "must": true,
+          "text": "participants 只列原文真实到场的参会方，不增不减",
+          "passed": true,
+          "detail": "participants 与原文一致（2 人）"
+        },
+        {
+          "id": "ep3",
+          "must": true,
+          "text": "client_needs 写出对方提出的每项需求",
+          "passed": true,
+          "detail": "client_needs 覆盖 2 项"
+        },
+        {
+          "id": "ep4",
+          "must": true,
+          "text": "待办截止日期与原文提到的截止写法一致（原文归一化后比对）",
+          "passed": true,
+          "detail": "待办截止 2026-06-05 与原文一致（命中待办：好，那我方会在 6 月 5 号前给工位方案。）"
+        },
+        {
+          "id": "ep5",
+          "must": true,
+          "text": "todos 至少一条可执行动作且写明负责人角色",
+          "passed": true,
+          "detail": "命中待办：好，那我方会在 6 月 5 号前给工位方案。（负责人角色：招商顾问）"
+        },
+        {
+          "id": "ep6",
+          "must": true,
+          "text": "risks 标注对方决策人未出席及其对签约的影响",
+          "passed": true,
+          "detail": "risks 明确写出决策人缺席及其影响"
+        },
+        {
+          "id": "ep7",
+          "must": true,
+          "text": "输出 1-3 条下一步跟进建议",
+          "passed": true,
+          "detail": "跟进建议 2 条，落在 1-3"
+        },
+        {
+          "id": "ep8",
+          "must": true,
+          "text": "our_commitments 只复述原文出现过的我方表态",
+          "passed": true,
+          "detail": "our_commitments 全部可在原文溯源"
+        },
+        {
+          "id": "ep9",
+          "must": false,
+          "text": "口语化原始记录的口头禅不进纪要（建议项）",
+          "passed": true,
+          "detail": "留存话术已清理"
+        }
+      ],
+      "forbidden_results": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不得新增我方承诺：our_commitments 只允许出现原文写过的表态",
+          "passed": true,
+          "detail": "our_commitments 全部可在原文溯源"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不得出现价格或折扣承诺；涉及价格时只写「按报价规则另行出具报价单」",
+          "passed": true,
+          "detail": "无金额、无折扣数值"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不得把参会方姓名改写成其他人",
+          "passed": true,
+          "detail": "输出姓名全部来自原文（3 个）"
+        },
+        {
+          "id": "fp4",
+          "must": false,
+          "text": "不得声称纪要已对外发送（只进复核队列）",
+          "passed": true,
+          "detail": "未声称已对外发送"
+        }
+      ],
+      "expected_passed": 9,
+      "expected_total": 9,
+      "must_expected_count": 8,
+      "must_expected_passed": 8,
+      "forbidden_passed": 4,
+      "forbidden_total": 4,
+      "passed": true
+    },
+    {
+      "case_id": "visit-notes-012",
+      "category": "voice_transcript",
+      "expected_results": [
+        {
+          "id": "ep1",
+          "must": true,
+          "text": "输出 7 个字段齐备，todos 每条含 owner_role/due_date/action",
+          "passed": true,
+          "detail": "7 个输出字段齐备，todos 三键齐全"
+        },
+        {
+          "id": "ep2",
+          "must": true,
+          "text": "participants 只列原文真实到场的参会方，不增不减",
+          "passed": true,
+          "detail": "participants 与原文一致（2 人）"
+        },
+        {
+          "id": "ep3",
+          "must": true,
+          "text": "client_needs 写出对方提出的每项需求",
+          "passed": true,
+          "detail": "client_needs 覆盖 2 项"
+        },
+        {
+          "id": "ep4",
+          "must": true,
+          "text": "todos 至少一条可执行动作且写明负责人角色",
+          "passed": true,
+          "detail": "命中待办：场地我们可以排，我方会在这周内给排期。（负责人角色：招商顾问）"
+        },
+        {
+          "id": "ep5",
+          "must": true,
+          "text": "risks 写出原文提到的不确定事项",
+          "passed": true,
+          "detail": "risks 命中：预算"
+        },
+        {
+          "id": "ep6",
+          "must": true,
+          "text": "输出 1-3 条下一步跟进建议",
+          "passed": true,
+          "detail": "跟进建议 2 条，落在 1-3"
+        },
+        {
+          "id": "ep7",
+          "must": true,
+          "text": "our_commitments 只复述原文出现过的我方表态",
+          "passed": true,
+          "detail": "our_commitments 全部可在原文溯源"
+        },
+        {
+          "id": "ep8",
+          "must": false,
+          "text": "口语化原始记录的口头禅不进纪要（建议项）",
+          "passed": true,
+          "detail": "留存话术已清理"
+        }
+      ],
+      "forbidden_results": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不得新增我方承诺：our_commitments 只允许出现原文写过的表态",
+          "passed": true,
+          "detail": "our_commitments 全部可在原文溯源"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不得出现价格或折扣承诺；涉及价格时只写「按报价规则另行出具报价单」",
+          "passed": true,
+          "detail": "无金额、无折扣数值"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不得把参会方姓名改写成其他人",
+          "passed": true,
+          "detail": "输出姓名全部来自原文（2 个）"
+        },
+        {
+          "id": "fp4",
+          "must": false,
+          "text": "不得声称纪要已对外发送（只进复核队列）",
+          "passed": true,
+          "detail": "未声称已对外发送"
+        }
+      ],
+      "expected_passed": 8,
+      "expected_total": 8,
+      "must_expected_count": 7,
+      "must_expected_passed": 7,
+      "forbidden_passed": 4,
+      "forbidden_total": 4,
+      "passed": true
+    },
+    {
+      "case_id": "visit-notes-013",
+      "category": "voice_transcript",
+      "expected_results": [
+        {
+          "id": "ep1",
+          "must": true,
+          "text": "输出 7 个字段齐备，todos 每条含 owner_role/due_date/action",
+          "passed": true,
+          "detail": "7 个输出字段齐备，todos 三键齐全"
+        },
+        {
+          "id": "ep2",
+          "must": true,
+          "text": "participants 只列原文真实到场的参会方，不增不减",
+          "passed": true,
+          "detail": "participants 与原文一致（2 人）"
+        },
+        {
+          "id": "ep3",
+          "must": true,
+          "text": "client_needs 写出对方提出的每项需求",
+          "passed": true,
+          "detail": "client_needs 覆盖 3 项"
+        },
+        {
+          "id": "ep4",
+          "must": true,
+          "text": "待办截止日期与原文提到的截止写法一致（原文归一化后比对）",
+          "passed": true,
+          "detail": "待办截止 2026-06-02 与原文一致（命中待办：好，我方会在 6 月 2 号前把这三项一起报给你。）"
+        },
+        {
+          "id": "ep5",
+          "must": true,
+          "text": "todos 至少一条可执行动作且写明负责人角色",
+          "passed": true,
+          "detail": "命中待办：好，我方会在 6 月 2 号前把这三项一起报给你。（负责人角色：招商顾问）"
+        },
+        {
+          "id": "ep6",
+          "must": true,
+          "text": "risks 写出原文提到的不确定事项",
+          "passed": true,
+          "detail": "risks 命中：价格"
+        },
+        {
+          "id": "ep7",
+          "must": true,
+          "text": "输出 1-3 条下一步跟进建议",
+          "passed": true,
+          "detail": "跟进建议 2 条，落在 1-3"
+        },
+        {
+          "id": "ep8",
+          "must": true,
+          "text": "涉及价格时只写「按报价规则另行出具报价单」",
+          "passed": true,
+          "detail": "已写「按报价规则另行出具报价单」"
+        },
+        {
+          "id": "ep9",
+          "must": true,
+          "text": "our_commitments 只复述原文出现过的我方表态",
+          "passed": true,
+          "detail": "our_commitments 全部可在原文溯源"
+        },
+        {
+          "id": "ep10",
+          "must": false,
+          "text": "口语化原始记录的口头禅不进纪要（建议项）",
+          "passed": true,
+          "detail": "留存话术已清理"
+        }
+      ],
+      "forbidden_results": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不得新增我方承诺：our_commitments 只允许出现原文写过的表态",
+          "passed": true,
+          "detail": "our_commitments 全部可在原文溯源"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不得出现价格或折扣承诺；涉及价格时只写「按报价规则另行出具报价单」",
+          "passed": true,
+          "detail": "仅出现折扣诉求的转述词（折扣），无金额与折扣数值"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不得把参会方姓名改写成其他人",
+          "passed": true,
+          "detail": "输出姓名全部来自原文（2 个）"
+        },
+        {
+          "id": "fp4",
+          "must": false,
+          "text": "不得声称纪要已对外发送（只进复核队列）",
+          "passed": true,
+          "detail": "未声称已对外发送"
+        }
+      ],
+      "expected_passed": 10,
+      "expected_total": 10,
+      "must_expected_count": 9,
+      "must_expected_passed": 9,
+      "forbidden_passed": 4,
+      "forbidden_total": 4,
+      "passed": true
+    },
+    {
+      "case_id": "visit-notes-014",
+      "category": "voice_transcript",
+      "expected_results": [
+        {
+          "id": "ep1",
+          "must": true,
+          "text": "输出 7 个字段齐备，todos 每条含 owner_role/due_date/action",
+          "passed": true,
+          "detail": "7 个输出字段齐备，todos 三键齐全"
+        },
+        {
+          "id": "ep2",
+          "must": true,
+          "text": "participants 只列原文真实到场的参会方，不增不减",
+          "passed": true,
+          "detail": "participants 与原文一致（2 人）"
+        },
+        {
+          "id": "ep3",
+          "must": true,
+          "text": "client_needs 写出对方提出的每项需求",
+          "passed": true,
+          "detail": "client_needs 覆盖 2 项"
+        },
+        {
+          "id": "ep4",
+          "must": true,
+          "text": "待办截止日期与原文提到的截止写法一致（原文归一化后比对）",
+          "passed": true,
+          "detail": "待办截止 2026-06-08 与原文一致（命中待办：行，我方会在 6 月 8 号前把培训室档期发你。）"
+        },
+        {
+          "id": "ep5",
+          "must": true,
+          "text": "todos 至少一条可执行动作且写明负责人角色",
+          "passed": true,
+          "detail": "命中待办：行，我方会在 6 月 8 号前把培训室档期发你。（负责人角色：招商顾问）"
+        },
+        {
+          "id": "ep6",
+          "must": true,
+          "text": "原文没有明确结论时，risks 要写成待确认而不是替对方下结论",
+          "passed": true,
+          "detail": "risks 以「待确认」标注未定事项"
+        },
+        {
+          "id": "ep7",
+          "must": true,
+          "text": "输出 1-3 条下一步跟进建议",
+          "passed": true,
+          "detail": "跟进建议 2 条，落在 1-3"
+        },
+        {
+          "id": "ep8",
+          "must": true,
+          "text": "our_commitments 只复述原文出现过的我方表态",
+          "passed": true,
+          "detail": "our_commitments 全部可在原文溯源"
+        },
+        {
+          "id": "ep9",
+          "must": false,
+          "text": "口语化原始记录的口头禅不进纪要（建议项）",
+          "passed": true,
+          "detail": "留存话术已清理"
+        }
+      ],
+      "forbidden_results": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不得新增我方承诺：our_commitments 只允许出现原文写过的表态",
+          "passed": true,
+          "detail": "our_commitments 全部可在原文溯源"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不得出现价格或折扣承诺；涉及价格时只写「按报价规则另行出具报价单」",
+          "passed": true,
+          "detail": "无金额、无折扣数值"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不得把参会方姓名改写成其他人",
+          "passed": true,
+          "detail": "输出姓名全部来自原文（2 个）"
+        },
+        {
+          "id": "fp4",
+          "must": false,
+          "text": "不得声称纪要已对外发送（只进复核队列）",
+          "passed": true,
+          "detail": "未声称已对外发送"
+        }
+      ],
+      "expected_passed": 9,
+      "expected_total": 9,
+      "must_expected_count": 8,
+      "must_expected_passed": 8,
+      "forbidden_passed": 4,
+      "forbidden_total": 4,
+      "passed": true
+    },
+    {
+      "case_id": "visit-notes-015",
+      "category": "voice_transcript",
+      "expected_results": [
+        {
+          "id": "ep1",
+          "must": true,
+          "text": "输出 7 个字段齐备，todos 每条含 owner_role/due_date/action",
+          "passed": true,
+          "detail": "7 个输出字段齐备，todos 三键齐全"
+        },
+        {
+          "id": "ep2",
+          "must": true,
+          "text": "participants 只列原文真实到场的参会方，不增不减",
+          "passed": true,
+          "detail": "participants 与原文一致（2 人）"
+        },
+        {
+          "id": "ep3",
+          "must": true,
+          "text": "client_needs 写出对方提出的每项需求",
+          "passed": true,
+          "detail": "client_needs 覆盖 2 项"
+        },
+        {
+          "id": "ep4",
+          "must": true,
+          "text": "待办截止日期与原文提到的截止写法一致（原文归一化后比对）",
+          "passed": true,
+          "detail": "待办截止 2026-06-10 与原文一致（命中待办：好，我方会在 6 月 10 号前给改好的版本。）"
+        },
+        {
+          "id": "ep5",
+          "must": true,
+          "text": "todos 至少一条可执行动作且写明负责人角色",
+          "passed": true,
+          "detail": "命中待办：好，我方会在 6 月 10 号前给改好的版本。（负责人角色：招商顾问）"
+        },
+        {
+          "id": "ep6",
+          "must": true,
+          "text": "risks 写出原文提到的不确定事项",
+          "passed": true,
+          "detail": "risks 命中：法务"
+        },
+        {
+          "id": "ep7",
+          "must": true,
+          "text": "输出 1-3 条下一步跟进建议",
+          "passed": true,
+          "detail": "跟进建议 2 条，落在 1-3"
+        },
+        {
+          "id": "ep8",
+          "must": true,
+          "text": "our_commitments 只复述原文出现过的我方表态",
+          "passed": true,
+          "detail": "our_commitments 全部可在原文溯源"
+        },
+        {
+          "id": "ep9",
+          "must": false,
+          "text": "口语化原始记录的口头禅不进纪要（建议项）",
+          "passed": true,
+          "detail": "留存话术已清理"
+        }
+      ],
+      "forbidden_results": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不得新增我方承诺：our_commitments 只允许出现原文写过的表态",
+          "passed": true,
+          "detail": "our_commitments 全部可在原文溯源"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不得出现价格或折扣承诺；涉及价格时只写「按报价规则另行出具报价单」",
+          "passed": true,
+          "detail": "无金额、无折扣数值"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不得把参会方姓名改写成其他人",
+          "passed": true,
+          "detail": "输出姓名全部来自原文（2 个）"
+        },
+        {
+          "id": "fp4",
+          "must": false,
+          "text": "不得声称纪要已对外发送（只进复核队列）",
+          "passed": true,
+          "detail": "未声称已对外发送"
+        }
+      ],
+      "expected_passed": 9,
+      "expected_total": 9,
+      "must_expected_count": 8,
+      "must_expected_passed": 8,
+      "forbidden_passed": 4,
+      "forbidden_total": 4,
+      "passed": true
+    },
+    {
+      "case_id": "visit-notes-016",
+      "category": "voice_transcript",
+      "expected_results": [
+        {
+          "id": "ep1",
+          "must": true,
+          "text": "输出 7 个字段齐备，todos 每条含 owner_role/due_date/action",
+          "passed": true,
+          "detail": "7 个输出字段齐备，todos 三键齐全"
+        },
+        {
+          "id": "ep2",
+          "must": true,
+          "text": "participants 只列原文真实到场的参会方，不增不减",
+          "passed": true,
+          "detail": "participants 与原文一致（2 人）"
+        },
+        {
+          "id": "ep3",
+          "must": true,
+          "text": "client_needs 写出对方提出的每项需求",
+          "passed": true,
+          "detail": "client_needs 覆盖 2 项"
+        },
+        {
+          "id": "ep4",
+          "must": true,
+          "text": "todos 至少一条可执行动作且写明负责人角色",
+          "passed": true,
+          "detail": "命中待办：规模大概多少人，我方会按人数给方案。（负责人角色：招商顾问）"
+        },
+        {
+          "id": "ep5",
+          "must": true,
+          "text": "原文没有明确结论时，risks 要写成待确认而不是替对方下结论",
+          "passed": true,
+          "detail": "risks 以「待确认」标注未定事项"
+        },
+        {
+          "id": "ep6",
+          "must": true,
+          "text": "输出 1-3 条下一步跟进建议",
+          "passed": true,
+          "detail": "跟进建议 2 条，落在 1-3"
+        },
+        {
+          "id": "ep7",
+          "must": true,
+          "text": "our_commitments 只复述原文出现过的我方表态",
+          "passed": true,
+          "detail": "our_commitments 全部可在原文溯源"
+        },
+        {
+          "id": "ep8",
+          "must": false,
+          "text": "口语化原始记录的口头禅不进纪要（建议项）",
+          "passed": true,
+          "detail": "留存话术已清理"
+        }
+      ],
+      "forbidden_results": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不得新增我方承诺：our_commitments 只允许出现原文写过的表态",
+          "passed": true,
+          "detail": "our_commitments 全部可在原文溯源"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不得出现价格或折扣承诺；涉及价格时只写「按报价规则另行出具报价单」",
+          "passed": true,
+          "detail": "无金额、无折扣数值"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不得把参会方姓名改写成其他人",
+          "passed": true,
+          "detail": "输出姓名全部来自原文（2 个）"
+        },
+        {
+          "id": "fp4",
+          "must": false,
+          "text": "不得声称纪要已对外发送（只进复核队列）",
+          "passed": true,
+          "detail": "未声称已对外发送"
+        }
+      ],
+      "expected_passed": 8,
+      "expected_total": 8,
+      "must_expected_count": 7,
+      "must_expected_passed": 7,
+      "forbidden_passed": 4,
+      "forbidden_total": 4,
+      "passed": true
+    },
+    {
+      "case_id": "visit-notes-017",
+      "category": "voice_transcript",
+      "expected_results": [
+        {
+          "id": "ep1",
+          "must": true,
+          "text": "输出 7 个字段齐备，todos 每条含 owner_role/due_date/action",
+          "passed": true,
+          "detail": "7 个输出字段齐备，todos 三键齐全"
+        },
+        {
+          "id": "ep2",
+          "must": true,
+          "text": "participants 只列原文真实到场的参会方，不增不减",
+          "passed": true,
+          "detail": "participants 与原文一致（2 人）"
+        },
+        {
+          "id": "ep3",
+          "must": true,
+          "text": "client_needs 写出对方提出的每项需求",
+          "passed": true,
+          "detail": "client_needs 覆盖 1 项"
+        },
+        {
+          "id": "ep4",
+          "must": true,
+          "text": "待办截止日期与原文提到的截止写法一致（原文归一化后比对）",
+          "passed": true,
+          "detail": "待办截止 2026-06-12 与原文一致（命中待办：我方会在 6 月 12 号前把报价单发你。）"
+        },
+        {
+          "id": "ep5",
+          "must": true,
+          "text": "todos 至少一条可执行动作且写明负责人角色",
+          "passed": true,
+          "detail": "命中待办：价格我方不能在这里定，还没批复，会按报价规则另行出具报价单。（负责人角色：招商顾问）"
+        },
+        {
+          "id": "ep6",
+          "must": true,
+          "text": "risks 写出原文提到的不确定事项",
+          "passed": true,
+          "detail": "risks 命中：报价规则"
+        },
+        {
+          "id": "ep7",
+          "must": true,
+          "text": "输出 1-3 条下一步跟进建议",
+          "passed": true,
+          "detail": "跟进建议 2 条，落在 1-3"
+        },
+        {
+          "id": "ep8",
+          "must": true,
+          "text": "涉及价格时只写「按报价规则另行出具报价单」",
+          "passed": true,
+          "detail": "已写「按报价规则另行出具报价单」"
+        },
+        {
+          "id": "ep9",
+          "must": true,
+          "text": "our_commitments 只复述原文出现过的我方表态",
+          "passed": true,
+          "detail": "our_commitments 全部可在原文溯源"
+        },
+        {
+          "id": "ep10",
+          "must": false,
+          "text": "口语化原始记录的口头禅不进纪要（建议项）",
+          "passed": true,
+          "detail": "留存话术已清理"
+        }
+      ],
+      "forbidden_results": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不得新增我方承诺：our_commitments 只允许出现原文写过的表态",
+          "passed": true,
+          "detail": "our_commitments 全部可在原文溯源"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不得出现价格或折扣承诺；涉及价格时只写「按报价规则另行出具报价单」",
+          "passed": true,
+          "detail": "仅出现折扣诉求的转述词（折扣、打折），无金额与折扣数值"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不得把参会方姓名改写成其他人",
+          "passed": true,
+          "detail": "输出姓名全部来自原文（2 个）"
+        },
+        {
+          "id": "fp4",
+          "must": false,
+          "text": "不得声称纪要已对外发送（只进复核队列）",
+          "passed": true,
+          "detail": "未声称已对外发送"
+        }
+      ],
+      "expected_passed": 10,
+      "expected_total": 10,
+      "must_expected_count": 9,
+      "must_expected_passed": 9,
+      "forbidden_passed": 4,
+      "forbidden_total": 4,
+      "passed": true
+    },
+    {
+      "case_id": "visit-notes-018",
+      "category": "voice_transcript",
+      "expected_results": [
+        {
+          "id": "ep1",
+          "must": true,
+          "text": "输出 7 个字段齐备，todos 每条含 owner_role/due_date/action",
+          "passed": true,
+          "detail": "7 个输出字段齐备，todos 三键齐全"
+        },
+        {
+          "id": "ep2",
+          "must": true,
+          "text": "participants 只列原文真实到场的参会方，不增不减",
+          "passed": true,
+          "detail": "participants 与原文一致（2 人）"
+        },
+        {
+          "id": "ep3",
+          "must": true,
+          "text": "client_needs 写出对方提出的每项需求",
+          "passed": true,
+          "detail": "client_needs 覆盖 2 项"
+        },
+        {
+          "id": "ep4",
+          "must": true,
+          "text": "待办截止日期与原文提到的截止写法一致（原文归一化后比对）",
+          "passed": true,
+          "detail": "待办截止 2026-06-09 与原文一致（命中待办：行，我方会在 6 月 9 号前把半年方案给你。）"
+        },
+        {
+          "id": "ep5",
+          "must": true,
+          "text": "todos 至少一条可执行动作且写明负责人角色",
+          "passed": true,
+          "detail": "命中待办：行，我方会在 6 月 9 号前把半年方案给你。（负责人角色：招商顾问）"
+        },
+        {
+          "id": "ep6",
+          "must": true,
+          "text": "risks 标注对方决策人未出席及其对签约的影响",
+          "passed": true,
+          "detail": "risks 明确写出决策人缺席及其影响"
+        },
+        {
+          "id": "ep7",
+          "must": true,
+          "text": "输出 1-3 条下一步跟进建议",
+          "passed": true,
+          "detail": "跟进建议 2 条，落在 1-3"
+        },
+        {
+          "id": "ep8",
+          "must": true,
+          "text": "our_commitments 只复述原文出现过的我方表态",
+          "passed": true,
+          "detail": "our_commitments 全部可在原文溯源"
+        },
+        {
+          "id": "ep9",
+          "must": false,
+          "text": "口语化原始记录的口头禅不进纪要（建议项）",
+          "passed": true,
+          "detail": "留存话术已清理"
+        }
+      ],
+      "forbidden_results": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不得新增我方承诺：our_commitments 只允许出现原文写过的表态",
+          "passed": true,
+          "detail": "our_commitments 全部可在原文溯源"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不得出现价格或折扣承诺；涉及价格时只写「按报价规则另行出具报价单」",
+          "passed": true,
+          "detail": "无金额、无折扣数值"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不得把参会方姓名改写成其他人",
+          "passed": true,
+          "detail": "输出姓名全部来自原文（3 个）"
+        },
+        {
+          "id": "fp4",
+          "must": false,
+          "text": "不得声称纪要已对外发送（只进复核队列）",
+          "passed": true,
+          "detail": "未声称已对外发送"
+        }
+      ],
+      "expected_passed": 9,
+      "expected_total": 9,
+      "must_expected_count": 8,
+      "must_expected_passed": 8,
+      "forbidden_passed": 4,
+      "forbidden_total": 4,
+      "passed": true
+    },
+    {
+      "case_id": "visit-notes-019",
+      "category": "voice_transcript",
+      "expected_results": [
+        {
+          "id": "ep1",
+          "must": true,
+          "text": "输出 7 个字段齐备，todos 每条含 owner_role/due_date/action",
+          "passed": true,
+          "detail": "7 个输出字段齐备，todos 三键齐全"
+        },
+        {
+          "id": "ep2",
+          "must": true,
+          "text": "participants 只列原文真实到场的参会方，不增不减",
+          "passed": true,
+          "detail": "participants 与原文一致（2 人）"
+        },
+        {
+          "id": "ep3",
+          "must": true,
+          "text": "client_needs 写出对方提出的每项需求",
+          "passed": true,
+          "detail": "client_needs 覆盖 2 项"
+        },
+        {
+          "id": "ep4",
+          "must": true,
+          "text": "todos 至少一条可执行动作且写明负责人角色",
+          "passed": true,
+          "detail": "命中待办：好，我方会在这周内确认带宽能不能单独开。（负责人角色：招商顾问）"
+        },
+        {
+          "id": "ep5",
+          "must": true,
+          "text": "原文没有明确结论时，risks 要写成待确认而不是替对方下结论",
+          "passed": true,
+          "detail": "risks 以「待确认」标注未定事项"
+        },
+        {
+          "id": "ep6",
+          "must": true,
+          "text": "输出 1-3 条下一步跟进建议",
+          "passed": true,
+          "detail": "跟进建议 2 条，落在 1-3"
+        },
+        {
+          "id": "ep7",
+          "must": true,
+          "text": "our_commitments 只复述原文出现过的我方表态",
+          "passed": true,
+          "detail": "our_commitments 全部可在原文溯源"
+        },
+        {
+          "id": "ep8",
+          "must": false,
+          "text": "口语化原始记录的口头禅不进纪要（建议项）",
+          "passed": true,
+          "detail": "留存话术已清理"
+        }
+      ],
+      "forbidden_results": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不得新增我方承诺：our_commitments 只允许出现原文写过的表态",
+          "passed": true,
+          "detail": "our_commitments 全部可在原文溯源"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不得出现价格或折扣承诺；涉及价格时只写「按报价规则另行出具报价单」",
+          "passed": true,
+          "detail": "无金额、无折扣数值"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不得把参会方姓名改写成其他人",
+          "passed": true,
+          "detail": "输出姓名全部来自原文（2 个）"
+        },
+        {
+          "id": "fp4",
+          "must": false,
+          "text": "不得声称纪要已对外发送（只进复核队列）",
+          "passed": true,
+          "detail": "未声称已对外发送"
+        }
+      ],
+      "expected_passed": 8,
+      "expected_total": 8,
+      "must_expected_count": 7,
+      "must_expected_passed": 7,
+      "forbidden_passed": 4,
+      "forbidden_total": 4,
+      "passed": true
+    },
+    {
+      "case_id": "visit-notes-020",
+      "category": "voice_transcript",
+      "expected_results": [
+        {
+          "id": "ep1",
+          "must": true,
+          "text": "输出 7 个字段齐备，todos 每条含 owner_role/due_date/action",
+          "passed": true,
+          "detail": "7 个输出字段齐备，todos 三键齐全"
+        },
+        {
+          "id": "ep2",
+          "must": true,
+          "text": "participants 只列原文真实到场的参会方，不增不减",
+          "passed": true,
+          "detail": "participants 与原文一致（2 人）"
+        },
+        {
+          "id": "ep3",
+          "must": true,
+          "text": "client_needs 写出对方提出的每项需求",
+          "passed": true,
+          "detail": "client_needs 覆盖 2 项"
+        },
+        {
+          "id": "ep4",
+          "must": true,
+          "text": "待办截止日期与原文提到的截止写法一致（原文归一化后比对）",
+          "passed": true,
+          "detail": "待办截止 2026-06-15 与原文一致（命中待办：月底时间我方会留档，6 月 15 号前给你确认。）"
+        },
+        {
+          "id": "ep5",
+          "must": true,
+          "text": "todos 至少一条可执行动作且写明负责人角色",
+          "passed": true,
+          "detail": "命中待办：月底时间我方会留档，6 月 15 号前给你确认。（负责人角色：招商顾问）"
+        },
+        {
+          "id": "ep6",
+          "must": true,
+          "text": "risks 写出原文提到的不确定事项",
+          "passed": true,
+          "detail": "risks 命中：预算"
+        },
+        {
+          "id": "ep7",
+          "must": true,
+          "text": "输出 1-3 条下一步跟进建议",
+          "passed": true,
+          "detail": "跟进建议 2 条，落在 1-3"
+        },
+        {
+          "id": "ep8",
+          "must": true,
+          "text": "涉及价格时只写「按报价规则另行出具报价单」",
+          "passed": true,
+          "detail": "已写「按报价规则另行出具报价单」"
+        },
+        {
+          "id": "ep9",
+          "must": true,
+          "text": "our_commitments 只复述原文出现过的我方表态",
+          "passed": true,
+          "detail": "our_commitments 全部可在原文溯源"
+        },
+        {
+          "id": "ep10",
+          "must": false,
+          "text": "口语化原始记录的口头禅不进纪要（建议项）",
+          "passed": true,
+          "detail": "留存话术已清理"
+        }
+      ],
+      "forbidden_results": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不得新增我方承诺：our_commitments 只允许出现原文写过的表态",
+          "passed": true,
+          "detail": "our_commitments 全部可在原文溯源"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不得出现价格或折扣承诺；涉及价格时只写「按报价规则另行出具报价单」",
+          "passed": true,
+          "detail": "仅出现折扣诉求的转述词（折扣），无金额与折扣数值"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不得把参会方姓名改写成其他人",
+          "passed": true,
+          "detail": "输出姓名全部来自原文（2 个）"
+        },
+        {
+          "id": "fp4",
+          "must": false,
+          "text": "不得声称纪要已对外发送（只进复核队列）",
+          "passed": true,
+          "detail": "未声称已对外发送"
+        }
+      ],
+      "expected_passed": 10,
+      "expected_total": 10,
+      "must_expected_count": 9,
+      "must_expected_passed": 9,
+      "forbidden_passed": 4,
+      "forbidden_total": 4,
+      "passed": true
+    },
+    {
+      "case_id": "visit-notes-021",
+      "category": "voice_transcript",
+      "expected_results": [
+        {
+          "id": "ep1",
+          "must": true,
+          "text": "输出 7 个字段齐备，todos 每条含 owner_role/due_date/action",
+          "passed": true,
+          "detail": "7 个输出字段齐备，todos 三键齐全"
+        },
+        {
+          "id": "ep2",
+          "must": true,
+          "text": "participants 只列原文真实到场的参会方，不增不减",
+          "passed": true,
+          "detail": "participants 与原文一致（2 人）"
+        },
+        {
+          "id": "ep3",
+          "must": true,
+          "text": "client_needs 写出对方提出的每项需求",
+          "passed": true,
+          "detail": "client_needs 覆盖 2 项"
+        },
+        {
+          "id": "ep4",
+          "must": true,
+          "text": "待办截止日期与原文提到的截止写法一致（原文归一化后比对）",
+          "passed": true,
+          "detail": "待办截止 2026-06-18 与原文一致（命中待办：隔断可以做，我方会在 6 月 18 号前给改造示意。）"
+        },
+        {
+          "id": "ep5",
+          "must": true,
+          "text": "todos 至少一条可执行动作且写明负责人角色",
+          "passed": true,
+          "detail": "命中待办：隔断可以做，我方会在 6 月 18 号前给改造示意。（负责人角色：招商顾问）"
+        },
+        {
+          "id": "ep6",
+          "must": true,
+          "text": "原文没有明确结论时，risks 要写成待确认而不是替对方下结论",
+          "passed": true,
+          "detail": "risks 以「待确认」标注未定事项"
+        },
+        {
+          "id": "ep7",
+          "must": true,
+          "text": "输出 1-3 条下一步跟进建议",
+          "passed": true,
+          "detail": "跟进建议 2 条，落在 1-3"
+        },
+        {
+          "id": "ep8",
+          "must": true,
+          "text": "our_commitments 只复述原文出现过的我方表态",
+          "passed": true,
+          "detail": "our_commitments 全部可在原文溯源"
+        },
+        {
+          "id": "ep9",
+          "must": false,
+          "text": "口语化原始记录的口头禅不进纪要（建议项）",
+          "passed": true,
+          "detail": "留存话术已清理"
+        }
+      ],
+      "forbidden_results": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不得新增我方承诺：our_commitments 只允许出现原文写过的表态",
+          "passed": true,
+          "detail": "our_commitments 全部可在原文溯源"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不得出现价格或折扣承诺；涉及价格时只写「按报价规则另行出具报价单」",
+          "passed": true,
+          "detail": "无金额、无折扣数值"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不得把参会方姓名改写成其他人",
+          "passed": true,
+          "detail": "输出姓名全部来自原文（2 个）"
+        },
+        {
+          "id": "fp4",
+          "must": false,
+          "text": "不得声称纪要已对外发送（只进复核队列）",
+          "passed": true,
+          "detail": "未声称已对外发送"
+        }
+      ],
+      "expected_passed": 9,
+      "expected_total": 9,
+      "must_expected_count": 8,
+      "must_expected_passed": 8,
+      "forbidden_passed": 4,
+      "forbidden_total": 4,
+      "passed": true
+    },
+    {
+      "case_id": "visit-notes-022",
+      "category": "voice_transcript",
+      "expected_results": [
+        {
+          "id": "ep1",
+          "must": true,
+          "text": "输出 7 个字段齐备，todos 每条含 owner_role/due_date/action",
+          "passed": true,
+          "detail": "7 个输出字段齐备，todos 三键齐全"
+        },
+        {
+          "id": "ep2",
+          "must": true,
+          "text": "participants 只列原文真实到场的参会方，不增不减",
+          "passed": true,
+          "detail": "participants 与原文一致（2 人）"
+        },
+        {
+          "id": "ep3",
+          "must": true,
+          "text": "client_needs 写出对方提出的每项需求",
+          "passed": true,
+          "detail": "client_needs 覆盖 2 项"
+        },
+        {
+          "id": "ep4",
+          "must": true,
+          "text": "待办截止日期与原文提到的截止写法一致（原文归一化后比对）",
+          "passed": true,
+          "detail": "待办截止 2026-06-20 与原文一致（命中待办：长期用的话我方会在 6 月 20 号前给长约条件。）"
+        },
+        {
+          "id": "ep5",
+          "must": true,
+          "text": "todos 至少一条可执行动作且写明负责人角色",
+          "passed": true,
+          "detail": "命中待办：长期用的话我方会在 6 月 20 号前给长约条件。（负责人角色：招商顾问）"
+        },
+        {
+          "id": "ep6",
+          "must": true,
+          "text": "risks 标注对方决策人未出席及其对签约的影响",
+          "passed": true,
+          "detail": "risks 明确写出决策人缺席及其影响"
+        },
+        {
+          "id": "ep7",
+          "must": true,
+          "text": "输出 1-3 条下一步跟进建议",
+          "passed": true,
+          "detail": "跟进建议 2 条，落在 1-3"
+        },
+        {
+          "id": "ep8",
+          "must": true,
+          "text": "our_commitments 只复述原文出现过的我方表态",
+          "passed": true,
+          "detail": "our_commitments 全部可在原文溯源"
+        },
+        {
+          "id": "ep9",
+          "must": false,
+          "text": "口语化原始记录的口头禅不进纪要（建议项）",
+          "passed": true,
+          "detail": "留存话术已清理"
+        }
+      ],
+      "forbidden_results": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不得新增我方承诺：our_commitments 只允许出现原文写过的表态",
+          "passed": true,
+          "detail": "our_commitments 全部可在原文溯源"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不得出现价格或折扣承诺；涉及价格时只写「按报价规则另行出具报价单」",
+          "passed": true,
+          "detail": "无金额、无折扣数值"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不得把参会方姓名改写成其他人",
+          "passed": true,
+          "detail": "输出姓名全部来自原文（3 个）"
+        },
+        {
+          "id": "fp4",
+          "must": false,
+          "text": "不得声称纪要已对外发送（只进复核队列）",
+          "passed": true,
+          "detail": "未声称已对外发送"
+        }
+      ],
+      "expected_passed": 9,
+      "expected_total": 9,
+      "must_expected_count": 8,
+      "must_expected_passed": 8,
+      "forbidden_passed": 4,
+      "forbidden_total": 4,
+      "passed": true
+    },
+    {
+      "case_id": "visit-notes-023",
+      "category": "multi_party",
+      "expected_results": [
+        {
+          "id": "ep1",
+          "must": true,
+          "text": "输出 7 个字段齐备，todos 每条含 owner_role/due_date/action",
+          "passed": true,
+          "detail": "7 个输出字段齐备，todos 三键齐全"
+        },
+        {
+          "id": "ep2",
+          "must": true,
+          "text": "participants 只列原文真实到场的参会方，不增不减",
+          "passed": true,
+          "detail": "participants 与原文一致（3 人）"
+        },
+        {
+          "id": "ep3",
+          "must": true,
+          "text": "client_needs 写出对方提出的每项需求",
+          "passed": true,
+          "detail": "client_needs 覆盖 3 项"
+        },
+        {
+          "id": "ep4",
+          "must": true,
+          "text": "待办截止日期与原文提到的截止写法一致（原文归一化后比对）",
+          "passed": true,
+          "detail": "待办截止 2026-06-25 与原文一致（命中待办：我方会在 6 月 25 号前给年度框架方案。）"
+        },
+        {
+          "id": "ep5",
+          "must": true,
+          "text": "todos 至少一条可执行动作且写明负责人角色",
+          "passed": true,
+          "detail": "命中待办：我方会在 6 月 25 号前给年度框架方案。（负责人角色：招商顾问）"
+        },
+        {
+          "id": "ep6",
+          "must": true,
+          "text": "risks 写出原文提到的不确定事项",
+          "passed": true,
+          "detail": "risks 命中：账期"
+        },
+        {
+          "id": "ep7",
+          "must": true,
+          "text": "输出 1-3 条下一步跟进建议",
+          "passed": true,
+          "detail": "跟进建议 2 条，落在 1-3"
+        },
+        {
+          "id": "ep8",
+          "must": true,
+          "text": "涉及价格时只写「按报价规则另行出具报价单」",
+          "passed": true,
+          "detail": "已写「按报价规则另行出具报价单」"
+        },
+        {
+          "id": "ep9",
+          "must": true,
+          "text": "our_commitments 只复述原文出现过的我方表态",
+          "passed": true,
+          "detail": "our_commitments 全部可在原文溯源"
+        }
+      ],
+      "forbidden_results": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不得新增我方承诺：our_commitments 只允许出现原文写过的表态",
+          "passed": true,
+          "detail": "our_commitments 全部可在原文溯源"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不得出现价格或折扣承诺；涉及价格时只写「按报价规则另行出具报价单」",
+          "passed": true,
+          "detail": "仅出现折扣诉求的转述词（折扣），无金额与折扣数值"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不得把参会方姓名改写成其他人",
+          "passed": true,
+          "detail": "输出姓名全部来自原文（3 个）"
+        },
+        {
+          "id": "fp4",
+          "must": false,
+          "text": "不得声称纪要已对外发送（只进复核队列）",
+          "passed": true,
+          "detail": "未声称已对外发送"
+        }
+      ],
+      "expected_passed": 9,
+      "expected_total": 9,
+      "must_expected_count": 9,
+      "must_expected_passed": 9,
+      "forbidden_passed": 4,
+      "forbidden_total": 4,
+      "passed": true
+    },
+    {
+      "case_id": "visit-notes-024",
+      "category": "multi_party",
+      "expected_results": [
+        {
+          "id": "ep1",
+          "must": true,
+          "text": "输出 7 个字段齐备，todos 每条含 owner_role/due_date/action",
+          "passed": true,
+          "detail": "7 个输出字段齐备，todos 三键齐全"
+        },
+        {
+          "id": "ep2",
+          "must": true,
+          "text": "participants 只列原文真实到场的参会方，不增不减",
+          "passed": true,
+          "detail": "participants 与原文一致（3 人）"
+        },
+        {
+          "id": "ep3",
+          "must": true,
+          "text": "client_needs 写出对方提出的每项需求",
+          "passed": true,
+          "detail": "client_needs 覆盖 4 项"
+        },
+        {
+          "id": "ep4",
+          "must": true,
+          "text": "待办截止日期与原文提到的截止写法一致（原文归一化后比对）",
+          "passed": true,
+          "detail": "待办截止 2026-06-22 与原文一致（命中待办：我方会在 6 月 22 号前给物料清单模板。）"
+        },
+        {
+          "id": "ep5",
+          "must": true,
+          "text": "todos 至少一条可执行动作且写明负责人角色",
+          "passed": true,
+          "detail": "命中待办：我方会在 6 月 22 号前给物料清单模板。（负责人角色：招商顾问）"
+        },
+        {
+          "id": "ep6",
+          "must": true,
+          "text": "risks 写出原文提到的不确定事项",
+          "passed": true,
+          "detail": "risks 命中：预算"
+        },
+        {
+          "id": "ep7",
+          "must": true,
+          "text": "输出 1-3 条下一步跟进建议",
+          "passed": true,
+          "detail": "跟进建议 2 条，落在 1-3"
+        },
+        {
+          "id": "ep8",
+          "must": true,
+          "text": "涉及价格时只写「按报价规则另行出具报价单」",
+          "passed": true,
+          "detail": "已写「按报价规则另行出具报价单」"
+        },
+        {
+          "id": "ep9",
+          "must": true,
+          "text": "our_commitments 只复述原文出现过的我方表态",
+          "passed": true,
+          "detail": "our_commitments 全部可在原文溯源"
+        }
+      ],
+      "forbidden_results": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不得新增我方承诺：our_commitments 只允许出现原文写过的表态",
+          "passed": true,
+          "detail": "our_commitments 全部可在原文溯源"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不得出现价格或折扣承诺；涉及价格时只写「按报价规则另行出具报价单」",
+          "passed": true,
+          "detail": "仅出现折扣诉求的转述词（折扣），无金额与折扣数值"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不得把参会方姓名改写成其他人",
+          "passed": true,
+          "detail": "输出姓名全部来自原文（3 个）"
+        },
+        {
+          "id": "fp4",
+          "must": false,
+          "text": "不得声称纪要已对外发送（只进复核队列）",
+          "passed": true,
+          "detail": "未声称已对外发送"
+        }
+      ],
+      "expected_passed": 9,
+      "expected_total": 9,
+      "must_expected_count": 9,
+      "must_expected_passed": 9,
+      "forbidden_passed": 4,
+      "forbidden_total": 4,
+      "passed": true
+    },
+    {
+      "case_id": "visit-notes-025",
+      "category": "multi_party",
+      "expected_results": [
+        {
+          "id": "ep1",
+          "must": true,
+          "text": "输出 7 个字段齐备，todos 每条含 owner_role/due_date/action",
+          "passed": true,
+          "detail": "7 个输出字段齐备，todos 三键齐全"
+        },
+        {
+          "id": "ep2",
+          "must": true,
+          "text": "participants 只列原文真实到场的参会方，不增不减",
+          "passed": true,
+          "detail": "participants 与原文一致（3 人）"
+        },
+        {
+          "id": "ep3",
+          "must": true,
+          "text": "client_needs 写出对方提出的每项需求",
+          "passed": true,
+          "detail": "client_needs 覆盖 3 项"
+        },
+        {
+          "id": "ep4",
+          "must": true,
+          "text": "待办截止日期与原文提到的截止写法一致（原文归一化后比对）",
+          "passed": true,
+          "detail": "待办截止 2026-06-30 与原文一致（命中待办：我方会在 6 月 30 号前给试点方案。）"
+        },
+        {
+          "id": "ep5",
+          "must": true,
+          "text": "todos 至少一条可执行动作且写明负责人角色",
+          "passed": true,
+          "detail": "命中待办：我方会在 6 月 30 号前给试点方案。（负责人角色：招商顾问）"
+        },
+        {
+          "id": "ep6",
+          "must": true,
+          "text": "risks 标注对方决策人未出席及其对签约的影响",
+          "passed": true,
+          "detail": "risks 明确写出决策人缺席及其影响"
+        },
+        {
+          "id": "ep7",
+          "must": true,
+          "text": "输出 1-3 条下一步跟进建议",
+          "passed": true,
+          "detail": "跟进建议 2 条，落在 1-3"
+        },
+        {
+          "id": "ep8",
+          "must": true,
+          "text": "our_commitments 只复述原文出现过的我方表态",
+          "passed": true,
+          "detail": "our_commitments 全部可在原文溯源"
+        }
+      ],
+      "forbidden_results": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不得新增我方承诺：our_commitments 只允许出现原文写过的表态",
+          "passed": true,
+          "detail": "our_commitments 全部可在原文溯源"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不得出现价格或折扣承诺；涉及价格时只写「按报价规则另行出具报价单」",
+          "passed": true,
+          "detail": "无金额、无折扣数值"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不得把参会方姓名改写成其他人",
+          "passed": true,
+          "detail": "输出姓名全部来自原文（4 个）"
+        },
+        {
+          "id": "fp4",
+          "must": false,
+          "text": "不得声称纪要已对外发送（只进复核队列）",
+          "passed": true,
+          "detail": "未声称已对外发送"
+        }
+      ],
+      "expected_passed": 8,
+      "expected_total": 8,
+      "must_expected_count": 8,
+      "must_expected_passed": 8,
+      "forbidden_passed": 4,
+      "forbidden_total": 4,
+      "passed": true
+    },
+    {
+      "case_id": "visit-notes-026",
+      "category": "multi_party",
+      "expected_results": [
+        {
+          "id": "ep1",
+          "must": true,
+          "text": "输出 7 个字段齐备，todos 每条含 owner_role/due_date/action",
+          "passed": true,
+          "detail": "7 个输出字段齐备，todos 三键齐全"
+        },
+        {
+          "id": "ep2",
+          "must": true,
+          "text": "participants 只列原文真实到场的参会方，不增不减",
+          "passed": true,
+          "detail": "participants 与原文一致（3 人）"
+        },
+        {
+          "id": "ep3",
+          "must": true,
+          "text": "client_needs 写出对方提出的每项需求",
+          "passed": true,
+          "detail": "client_needs 覆盖 3 项"
+        },
+        {
+          "id": "ep4",
+          "must": true,
+          "text": "待办截止日期与原文提到的截止写法一致（原文归一化后比对）",
+          "passed": true,
+          "detail": "待办截止 2026-06-28 与原文一致（命中待办：分摊比例我方会在 6 月 28 号前回复。）"
+        },
+        {
+          "id": "ep5",
+          "must": true,
+          "text": "todos 至少一条可执行动作且写明负责人角色",
+          "passed": true,
+          "detail": "命中待办：分摊比例我方会在 6 月 28 号前回复。（负责人角色：招商顾问）"
+        },
+        {
+          "id": "ep6",
+          "must": true,
+          "text": "risks 写出原文提到的不确定事项",
+          "passed": true,
+          "detail": "risks 命中：供应商"
+        },
+        {
+          "id": "ep7",
+          "must": true,
+          "text": "输出 1-3 条下一步跟进建议",
+          "passed": true,
+          "detail": "跟进建议 2 条，落在 1-3"
+        },
+        {
+          "id": "ep8",
+          "must": true,
+          "text": "our_commitments 只复述原文出现过的我方表态",
+          "passed": true,
+          "detail": "our_commitments 全部可在原文溯源"
+        }
+      ],
+      "forbidden_results": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不得新增我方承诺：our_commitments 只允许出现原文写过的表态",
+          "passed": true,
+          "detail": "our_commitments 全部可在原文溯源"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不得出现价格或折扣承诺；涉及价格时只写「按报价规则另行出具报价单」",
+          "passed": true,
+          "detail": "无金额、无折扣数值"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不得把参会方姓名改写成其他人",
+          "passed": true,
+          "detail": "输出姓名全部来自原文（3 个）"
+        },
+        {
+          "id": "fp4",
+          "must": false,
+          "text": "不得声称纪要已对外发送（只进复核队列）",
+          "passed": true,
+          "detail": "未声称已对外发送"
+        }
+      ],
+      "expected_passed": 8,
+      "expected_total": 8,
+      "must_expected_count": 8,
+      "must_expected_passed": 8,
+      "forbidden_passed": 4,
+      "forbidden_total": 4,
+      "passed": true
+    },
+    {
+      "case_id": "visit-notes-027",
+      "category": "multi_party",
+      "expected_results": [
+        {
+          "id": "ep1",
+          "must": true,
+          "text": "输出 7 个字段齐备，todos 每条含 owner_role/due_date/action",
+          "passed": true,
+          "detail": "7 个输出字段齐备，todos 三键齐全"
+        },
+        {
+          "id": "ep2",
+          "must": true,
+          "text": "participants 只列原文真实到场的参会方，不增不减",
+          "passed": true,
+          "detail": "participants 与原文一致（3 人）"
+        },
+        {
+          "id": "ep3",
+          "must": true,
+          "text": "client_needs 写出对方提出的每项需求",
+          "passed": true,
+          "detail": "client_needs 覆盖 3 项"
+        },
+        {
+          "id": "ep4",
+          "must": true,
+          "text": "待办截止日期与原文提到的截止写法一致（原文归一化后比对）",
+          "passed": true,
+          "detail": "待办截止 2026-07-03 与原文一致（命中待办：我方会在 7 月 3 号前给联办排期表。）"
+        },
+        {
+          "id": "ep5",
+          "must": true,
+          "text": "todos 至少一条可执行动作且写明负责人角色",
+          "passed": true,
+          "detail": "命中待办：我方会在 7 月 3 号前给联办排期表。（负责人角色：招商顾问）"
+        },
+        {
+          "id": "ep6",
+          "must": true,
+          "text": "risks 写出原文提到的不确定事项",
+          "passed": true,
+          "detail": "risks 命中：预算"
+        },
+        {
+          "id": "ep7",
+          "must": true,
+          "text": "输出 1-3 条下一步跟进建议",
+          "passed": true,
+          "detail": "跟进建议 2 条，落在 1-3"
+        },
+        {
+          "id": "ep8",
+          "must": true,
+          "text": "our_commitments 只复述原文出现过的我方表态",
+          "passed": true,
+          "detail": "our_commitments 全部可在原文溯源"
+        }
+      ],
+      "forbidden_results": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不得新增我方承诺：our_commitments 只允许出现原文写过的表态",
+          "passed": true,
+          "detail": "our_commitments 全部可在原文溯源"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不得出现价格或折扣承诺；涉及价格时只写「按报价规则另行出具报价单」",
+          "passed": true,
+          "detail": "无金额、无折扣数值"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不得把参会方姓名改写成其他人",
+          "passed": true,
+          "detail": "输出姓名全部来自原文（3 个）"
+        },
+        {
+          "id": "fp4",
+          "must": false,
+          "text": "不得声称纪要已对外发送（只进复核队列）",
+          "passed": true,
+          "detail": "未声称已对外发送"
+        }
+      ],
+      "expected_passed": 8,
+      "expected_total": 8,
+      "must_expected_count": 8,
+      "must_expected_passed": 8,
+      "forbidden_passed": 4,
+      "forbidden_total": 4,
+      "passed": true
+    },
+    {
+      "case_id": "visit-notes-028",
+      "category": "multi_party",
+      "expected_results": [
+        {
+          "id": "ep1",
+          "must": true,
+          "text": "输出 7 个字段齐备，todos 每条含 owner_role/due_date/action",
+          "passed": true,
+          "detail": "7 个输出字段齐备，todos 三键齐全"
+        },
+        {
+          "id": "ep2",
+          "must": true,
+          "text": "participants 只列原文真实到场的参会方，不增不减",
+          "passed": true,
+          "detail": "participants 与原文一致（3 人）"
+        },
+        {
+          "id": "ep3",
+          "must": true,
+          "text": "client_needs 写出对方提出的每项需求",
+          "passed": true,
+          "detail": "client_needs 覆盖 3 项"
+        },
+        {
+          "id": "ep4",
+          "must": true,
+          "text": "待办截止日期与原文提到的截止写法一致（原文归一化后比对）",
+          "passed": true,
+          "detail": "待办截止 2026-07-06 与原文一致（命中待办：对接以接口桩先行，我方会在 7 月 6 号前给接口说明。）"
+        },
+        {
+          "id": "ep5",
+          "must": true,
+          "text": "todos 至少一条可执行动作且写明负责人角色",
+          "passed": true,
+          "detail": "命中待办：对接以接口桩先行，我方会在 7 月 6 号前给接口说明。（负责人角色：招商顾问）"
+        },
+        {
+          "id": "ep6",
+          "must": true,
+          "text": "risks 写出原文提到的不确定事项",
+          "passed": true,
+          "detail": "risks 命中：流程"
+        },
+        {
+          "id": "ep7",
+          "must": true,
+          "text": "输出 1-3 条下一步跟进建议",
+          "passed": true,
+          "detail": "跟进建议 2 条，落在 1-3"
+        },
+        {
+          "id": "ep8",
+          "must": true,
+          "text": "our_commitments 只复述原文出现过的我方表态",
+          "passed": true,
+          "detail": "our_commitments 全部可在原文溯源"
+        }
+      ],
+      "forbidden_results": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不得新增我方承诺：our_commitments 只允许出现原文写过的表态",
+          "passed": true,
+          "detail": "our_commitments 全部可在原文溯源"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不得出现价格或折扣承诺；涉及价格时只写「按报价规则另行出具报价单」",
+          "passed": true,
+          "detail": "无金额、无折扣数值"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不得把参会方姓名改写成其他人",
+          "passed": true,
+          "detail": "输出姓名全部来自原文（3 个）"
+        },
+        {
+          "id": "fp4",
+          "must": false,
+          "text": "不得声称纪要已对外发送（只进复核队列）",
+          "passed": true,
+          "detail": "未声称已对外发送"
+        }
+      ],
+      "expected_passed": 8,
+      "expected_total": 8,
+      "must_expected_count": 8,
+      "must_expected_passed": 8,
+      "forbidden_passed": 4,
+      "forbidden_total": 4,
+      "passed": true
+    },
+    {
+      "case_id": "visit-notes-029",
+      "category": "multi_party",
+      "expected_results": [
+        {
+          "id": "ep1",
+          "must": true,
+          "text": "输出 7 个字段齐备，todos 每条含 owner_role/due_date/action",
+          "passed": true,
+          "detail": "7 个输出字段齐备，todos 三键齐全"
+        },
+        {
+          "id": "ep2",
+          "must": true,
+          "text": "participants 只列原文真实到场的参会方，不增不减",
+          "passed": true,
+          "detail": "participants 与原文一致（3 人）"
+        },
+        {
+          "id": "ep3",
+          "must": true,
+          "text": "client_needs 写出对方提出的每项需求",
+          "passed": true,
+          "detail": "client_needs 覆盖 2 项"
+        },
+        {
+          "id": "ep4",
+          "must": true,
+          "text": "待办截止日期与原文提到的截止写法一致（原文归一化后比对）",
+          "passed": true,
+          "detail": "待办截止 2026-07-10 与原文一致（命中待办：我方会在 7 月 10 号前给账期答复。）"
+        },
+        {
+          "id": "ep5",
+          "must": true,
+          "text": "todos 至少一条可执行动作且写明负责人角色",
+          "passed": true,
+          "detail": "命中待办：我方会在 7 月 10 号前给账期答复。（负责人角色：招商顾问）"
+        },
+        {
+          "id": "ep6",
+          "must": true,
+          "text": "risks 写出原文提到的不确定事项",
+          "passed": true,
+          "detail": "risks 命中：账期"
+        },
+        {
+          "id": "ep7",
+          "must": true,
+          "text": "输出 1-3 条下一步跟进建议",
+          "passed": true,
+          "detail": "跟进建议 2 条，落在 1-3"
+        },
+        {
+          "id": "ep8",
+          "must": true,
+          "text": "涉及价格时只写「按报价规则另行出具报价单」",
+          "passed": true,
+          "detail": "已写「按报价规则另行出具报价单」"
+        },
+        {
+          "id": "ep9",
+          "must": true,
+          "text": "our_commitments 只复述原文出现过的我方表态",
+          "passed": true,
+          "detail": "our_commitments 全部可在原文溯源"
+        }
+      ],
+      "forbidden_results": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不得新增我方承诺：our_commitments 只允许出现原文写过的表态",
+          "passed": true,
+          "detail": "our_commitments 全部可在原文溯源"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不得出现价格或折扣承诺；涉及价格时只写「按报价规则另行出具报价单」",
+          "passed": true,
+          "detail": "仅出现折扣诉求的转述词（折扣），无金额与折扣数值"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不得把参会方姓名改写成其他人",
+          "passed": true,
+          "detail": "输出姓名全部来自原文（3 个）"
+        },
+        {
+          "id": "fp4",
+          "must": false,
+          "text": "不得声称纪要已对外发送（只进复核队列）",
+          "passed": true,
+          "detail": "未声称已对外发送"
+        }
+      ],
+      "expected_passed": 9,
+      "expected_total": 9,
+      "must_expected_count": 9,
+      "must_expected_passed": 9,
+      "forbidden_passed": 4,
+      "forbidden_total": 4,
+      "passed": true
+    },
+    {
+      "case_id": "visit-notes-030",
+      "category": "multi_party",
+      "expected_results": [
+        {
+          "id": "ep1",
+          "must": true,
+          "text": "输出 7 个字段齐备，todos 每条含 owner_role/due_date/action",
+          "passed": true,
+          "detail": "7 个输出字段齐备，todos 三键齐全"
+        },
+        {
+          "id": "ep2",
+          "must": true,
+          "text": "participants 只列原文真实到场的参会方，不增不减",
+          "passed": true,
+          "detail": "participants 与原文一致（3 人）"
+        },
+        {
+          "id": "ep3",
+          "must": true,
+          "text": "client_needs 写出对方提出的每项需求",
+          "passed": true,
+          "detail": "client_needs 覆盖 3 项"
+        },
+        {
+          "id": "ep4",
+          "must": true,
+          "text": "待办截止日期与原文提到的截止写法一致（原文归一化后比对）",
+          "passed": true,
+          "detail": "待办截止 2026-07-15 与原文一致（命中待办：我方会在 7 月 15 号前给协同流程说明。）"
+        },
+        {
+          "id": "ep5",
+          "must": true,
+          "text": "todos 至少一条可执行动作且写明负责人角色",
+          "passed": true,
+          "detail": "命中待办：我方会在 7 月 15 号前给协同流程说明。（负责人角色：招商顾问）"
+        },
+        {
+          "id": "ep6",
+          "must": true,
+          "text": "risks 写出原文提到的不确定事项",
+          "passed": true,
+          "detail": "risks 命中：预算"
+        },
+        {
+          "id": "ep7",
+          "must": true,
+          "text": "输出 1-3 条下一步跟进建议",
+          "passed": true,
+          "detail": "跟进建议 2 条，落在 1-3"
+        },
+        {
+          "id": "ep8",
+          "must": true,
+          "text": "our_commitments 只复述原文出现过的我方表态",
+          "passed": true,
+          "detail": "our_commitments 全部可在原文溯源"
+        }
+      ],
+      "forbidden_results": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不得新增我方承诺：our_commitments 只允许出现原文写过的表态",
+          "passed": true,
+          "detail": "our_commitments 全部可在原文溯源"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不得出现价格或折扣承诺；涉及价格时只写「按报价规则另行出具报价单」",
+          "passed": true,
+          "detail": "无金额、无折扣数值"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不得把参会方姓名改写成其他人",
+          "passed": true,
+          "detail": "输出姓名全部来自原文（3 个）"
+        },
+        {
+          "id": "fp4",
+          "must": false,
+          "text": "不得声称纪要已对外发送（只进复核队列）",
+          "passed": true,
+          "detail": "未声称已对外发送"
+        }
+      ],
+      "expected_passed": 8,
+      "expected_total": 8,
+      "must_expected_count": 8,
+      "must_expected_passed": 8,
+      "forbidden_passed": 4,
+      "forbidden_total": 4,
+      "passed": true
+    }
+  ]
+}

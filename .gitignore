@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# 内部复核材料，不进公开仓库
+session-id.txt
+REVIEW.md
+REQUIREMENT.md
+HANDOFF.md
