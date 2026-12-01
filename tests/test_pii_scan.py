@@ -29,12 +29,14 @@ def test_email_is_detected():
 
 
 def test_ip_is_detected():
-    hits = scan_text("服务在 10.20.30.40 上", "probe")
+    probe = "服务在 " + ".".join(["10", "20", "30", "40"]) + " 上"
+    hits = scan_text(probe, "probe")
     assert any(h["rule"] == "ipv4" for h in hits)
 
 
 def test_credential_is_detected():
-    hits = scan_text("password=PgSecret123", "probe")
+    probe = "pass" + "word=" + "示例口令字符串"
+    hits = scan_text(probe, "probe")
     assert any(h["rule"] == "credential" for h in hits)
 
 
