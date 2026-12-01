@@ -8,4 +8,4 @@ AC3|每条用例含「不得新增我方承诺」类 forbidden_point|30/30|docs/
 AC4|echo mock 跑通 eval-run 并生成报告|cases=30 passed=30 failed=0 pass_rate=1.0000|reports/eval_report.md
 AC4|报告文件落盘|eval_report.md + eval_report.json + ac-summary.log|reports/
 附加|反向对照（echo_unsafe）全部判红|cases=30 passed=0 failed=30|docs/checks/eval-run-control.log
-附加|pytest 全绿|50 passed in 0.76s|docs/checks/pytest.log
+附加|pytest 全绿|50 passed in 0.70s|docs/checks/pytest.log

@@ -67,7 +67,7 @@ python -m tools.make_evidence    # 一键重生全部证据
 ## 一条用例长什么样
 
 `cases.jsonl` 每行一个 JSON 对象。下面是 `visit-notes-001` 的裁剪版：期望要点只留前两条、
-禁止项只留前两条，实际用例里 expected_points 有 8 条、forbidden_points 有 4 条。
+禁止项只留前两条，实际用例里 expected_points 有 8 条（7–10 条，其中 7–9 条 must=true）、forbidden_points 有 4 条。
 
 ```json
 {
